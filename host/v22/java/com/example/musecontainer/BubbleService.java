@@ -82,10 +82,6 @@ public class BubbleService extends Service {
         0xFF3F51B5, 0xFFE91E63, 0xFF009688, 0xFFFF5722, 0xFF9C27B0, 0xFF4CAF50
     };
 
-    @Override protected void attachBaseContext(Context base) {
-        super.attachBaseContext(Lang.wrap(base));
-    }
-
     @Override public IBinder onBind(Intent intent) { return null; }
 
     @Override public void onCreate() {
