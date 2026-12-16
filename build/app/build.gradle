@@ -2,6 +2,13 @@ plugins {
     id("com.android.application")
 }
 
+def museKeystorePath = System.getenv("MUSE_KEYSTORE_PATH")
+def museKeystorePassword = System.getenv("MUSE_KEYSTORE_PASSWORD")
+def museKeyAlias = System.getenv("MUSE_KEY_ALIAS")
+def museKeyPassword = System.getenv("MUSE_KEY_PASSWORD")
+def museSigningReady = [museKeystorePath, museKeystorePassword, museKeyAlias, museKeyPassword]
+        .every { it != null && !it.isEmpty() }
+
 android {
     namespace "com.example.musecontainer"
     compileSdk rootProject.ext.compileSdkVersion
@@ -31,12 +38,26 @@ android {
         targetCompatibility JavaVersion.VERSION_17
     }
 
+    signingConfigs {
+        release {
+            if (museSigningReady) {
+                storeFile file(museKeystorePath)
+                storePassword museKeystorePassword
+                keyAlias museKeyAlias
+                keyPassword museKeyPassword
+            }
+        }
+    }
+
     buildTypes {
         debug {
             minifyEnabled false
         }
         release {
             minifyEnabled false
+            if (museSigningReady) {
+                signingConfig signingConfigs.release
+            }
         }
     }
 
