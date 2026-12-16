@@ -49,9 +49,9 @@
     <string name="engine_delete_skipped">Penghapusan di mesin dilewati karena klon tidak ditemukan di penyimpanan.</string>
     <string name="engine_launch_false">Engine launchApk mengembalikan false untuk %1$s, pengguna %2$d (tidak ada intent untuk membuka aplikasi; mesin atau aplikasi tamu gagal dijalankan).</string>
     <string name="engine_launch_ok">Virtual user %1$d, paket %2$s, diminta dibuka dalam %3$d md. Login, keterlambatan notifikasi, RAM, dan baterai tetap perlu diuji di ponsel nyata. Berhasil membuka aplikasi saja belum membuktikan hal tersebut.</string>
-    <string name="engine_not_active">Klon '%1$s' belum aktif. Aktifkan terlebih dahulu (maksimal 4 klon aktif; klon lainnya tetap tidak berjalan).</string>
-    <string name="engine_not_in_store">Klon '%1$s' tidak ditemukan di CloneStore. Klon mungkin sudah dihapus atau penyimpanannya rusak. Pembukaan virtual user 0 ditolak karena ID tersebut milik klon lain.</string>
-    <string name="engine_sha_mismatch">SHA-256 APK yang diimpor tidak cocok dengan nilai yang tersimpan untuk klon '%1$s'. Berkas mungkin tertimpa oleh proses impor berikutnya. Impor ulang APK yang benar dan buat klon baru. Pembukaan ditolak demi mencegah APK yang salah dijalankan.</string>
+    <string name="engine_not_active">Klon \'%1$s\' belum aktif. Aktifkan terlebih dahulu (maksimal 4 klon aktif; klon lainnya tetap tidak berjalan).</string>
+    <string name="engine_not_in_store">Klon \'%1$s\' tidak ditemukan di CloneStore. Klon mungkin sudah dihapus atau penyimpanannya rusak. Pembukaan virtual user 0 ditolak karena ID tersebut milik klon lain.</string>
+    <string name="engine_sha_mismatch">SHA-256 APK yang diimpor tidak cocok dengan nilai yang tersimpan untuk klon \'%1$s\'. Berkas mungkin tertimpa oleh proses impor berikutnya. Impor ulang APK yang benar dan buat klon baru. Pembukaan ditolak demi mencegah APK yang salah dijalankan.</string>
     <string name="engine_update_not_found">Klon tidak ditemukan di penyimpanan. Pembaruan ditolak.</string>
     <string name="engine_update_prepared">Aplikasi tamu lama untuk virtual user %1$d telah dilepas. APK baru akan dipasang saat klon dibuka berikutnya.</string>
     <string name="engine_user_deleted_best">pengguna mesin %1$d telah dihapus (pencopotan dilakukan semaksimal mungkin)</string>
@@ -70,7 +70,7 @@
     <string name="keepalive_title">Muse — Layanan Latar Belakang (Uji Coba)</string>
     <string name="launch_failed_prefix">Gagal membuka:\n</string>
     <string name="launched_prefix">Permintaan pembukaan dikirim: </string>
-    <string name="launching">Membuka '%1$s'… (mesin sedang disiapkan di luar utas antarmuka. Jika lebih dari 30 detik, periksa logcat untuk proses :black.)</string>
+    <string name="launching">Membuka \'%1$s\'… (mesin sedang disiapkan di luar utas antarmuka. Jika lebih dari 30 detik, periksa logcat untuk proses :black.)</string>
     <string name="no_clones">Belum ada klon. Ketuk + Tambah aplikasi untuk memilih aplikasi yang ingin digandakan.</string>
     <string name="notes_about_text">Wadah multi-akun untuk berbagai aplikasi, bukan hanya Muse. Muse tidak menyertakan, mengemas, mengubah, atau menandatangani ulang APK tujuan. Anda menyediakan aplikasi melalui berkas APK atau dari aplikasi yang sudah terpasang di ponsel. Setiap klon menyimpan login dan datanya sendiri.</string>
     <string name="notes_about_title">Tentang aplikasi</string>
