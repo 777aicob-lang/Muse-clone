@@ -49,9 +49,9 @@ import org.json.JSONObject;
  */
 public class AppUpdater {
     public static final String MANIFEST_URL =
-            "https://raw.githubusercontent.com/0Lu-cy0/muse-multi-account/main/updates.json";
+            "https://raw.githubusercontent.com/777aicob-lang/Muse-clone/main/updates.json";
     public static final String RELEASES_URL =
-            "https://api.github.com/repos/0Lu-cy0/muse-multi-account/releases/latest";
+            "https://api.github.com/repos/777aicob-lang/Muse-clone/releases/latest";
 
     public static class Info {
         public int versionCode;
