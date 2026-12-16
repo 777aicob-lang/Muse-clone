@@ -21,10 +21,6 @@ import android.os.IBinder;
  *  process; it does not repost, label, or poll for clone notifications,
  *  and it must never claim to do so. */
 public class KeepAliveService extends Service {
-    @Override protected void attachBaseContext(android.content.Context base) {
-        super.attachBaseContext(Lang.wrap(base));
-    }
-
     @Override public IBinder onBind(Intent intent) { return null; }
     @Override public void onCreate() {
         super.onCreate();
