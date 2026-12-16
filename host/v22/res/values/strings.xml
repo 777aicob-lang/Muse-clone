@@ -198,4 +198,15 @@
     <string name="tab_clones">Klon</string>
     <string name="tab_notes">Catatan</string>
     <string name="tab_tools">Utilitas</string>
+    <string-array name="vpn_countries">
+        <item>— Belum dipilih —</item>
+        <item>Singapura</item>
+        <item>Jepang</item>
+        <item>Belanda</item>
+        <item>Amerika Serikat</item>
+        <item>Jerman</item>
+        <item>Britania Raya</item>
+        <item>Korea Selatan</item>
+        <item>Australia</item>
+    </string-array>
 </resources>
