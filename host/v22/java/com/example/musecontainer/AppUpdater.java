@@ -30,10 +30,10 @@ import org.json.JSONObject;
  * by the user tapping "Kiểm tra cập nhật" in the Notes section.
  *
  * Sources, in order:
- *  1. https://raw.githubusercontent.com/0Lu-cy0/muse-multi-account/main/updates.json
+ *  1. https://raw.githubusercontent.com/777aicob-lang/Muse-clone/main/updates.json
  *     {"versionCode": int, "versionName": string, "apkUrl": string,
  *      "sha256": hex-or-empty, "changelog": string}
- *  2. Fallback: https://api.github.com/repos/0Lu-cy0/muse-multi-account/releases/latest
+ *  2. Fallback: https://api.github.com/repos/777aicob-lang/Muse-clone/releases/latest
  *     (tag_name + first .apk asset + versionCode parsed from the body,
  *      if present; without a versionCode the fallback cannot compare
  *      safely and reports an error instead of guessing.)
@@ -45,7 +45,7 @@ import org.json.JSONObject;
  * install path. Data is preserved by the system update itself (same
  * package, same signer) — this class never touches clone data.
  * All network work runs on a background thread; failures only
- * produce a short Vietnamese message, never a crash.
+ * produce a short Indonesian message, never a crash.
  */
 public class AppUpdater {
     public static final String MANIFEST_URL =
