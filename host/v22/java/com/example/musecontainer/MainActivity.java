@@ -70,8 +70,7 @@ public class MainActivity extends Activity {
     /** v13: bottom tabs (no Fragment dependency). Both tab contents
      *  stay alive in the view tree; switching only changes
      *  visibility, so clone list, expanded row and VPN strip state
-     *  survive a switch. Saved across recreate (e.g. language
-     *  toggle) via onSaveInstanceState. */
+     *  survive a switch. Saved across recreation via onSaveInstanceState. */
     private ScrollView cloneScrollView, notesScrollView, utilsScrollView;
     private Button tabClonesBtn, tabNotesBtn, tabUtilsBtn;
     /** v14: 0 = Clone, 1 = Notes, 2 = Utilities. */
@@ -79,33 +78,9 @@ public class MainActivity extends Activity {
     private File importedApk;
     private String importedPackage, importedVersion;
 
-    @Override protected void attachBaseContext(Context base) {
-        super.attachBaseContext(Lang.wrap(base));
-    }
-
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        // v11: language toggle, top of the main screen. v13
-        // header: circular logo left, language toggle right only;
-        // no app-name text, no header Notes button (Notes is its
-        // own tab). The toggle works on all three tabs: tapping it
-        // recreates the activity, and the selected tab is restored
-        // from the saved instance state, so switching language on
-        // the Notes tab does not drop the user back to Clone.
-        // Label always shows the OTHER language; tapping
-        // saves the choice and recreates so every string refreshes.
-        final Button langBtn = findViewById(R.id.btnLanguageToggle);
-        if (langBtn != null) {
-            langBtn.setText(Lang.toggleLabel(this));
-            langBtn.setOnClickListener(new View.OnClickListener() {
-                @Override public void onClick(View v) {
-                    Lang.setLanguage(MainActivity.this,
-                        Lang.isEnglish(MainActivity.this) ? Lang.VI : Lang.EN);
-                    recreate();
-                }
-            });
-        }
         statusText = findViewById(R.id.statusText);
         clonesContainer = findViewById(R.id.clonesContainer);
         // v9, report section 09 two-path add flow: ONE prominent "+"
@@ -1096,7 +1071,7 @@ public class MainActivity extends Activity {
     private void updateBatteryStatus() {
         PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
         String cur = statusText.getText() == null ? "" : statusText.getText().toString();
-        if (cur.contains(getString(R.string.clone_store_error, ""))) return; // v11: error prefix is language-dependent
+        if (cur.contains(getString(R.string.clone_store_error, ""))) return; // Error prefix comes from the Indonesian default resources.
         statusText.setText(getString(R.string.battery_status, pm.isIgnoringBatteryOptimizations(getPackageName())
             ? getString(R.string.battery_exempt) : getString(R.string.battery_not_exempt)));
     }
