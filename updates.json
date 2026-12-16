@@ -1,0 +1,8 @@
+{
+  "versionCode": 33,
+  "versionName": "1.1.0",
+  "apkUrl": "https://github.com/0Lu-cy0/muse-multi-account/releases/download/v1.1.0/muse-container-host-v22-debug.apk",
+  "sha256": "c006e5e3c94bbd1ca9a92b98bfe07f5279d1cc3719207fb8177dbc24efd8b5de",
+  "changelog": "Tự đặt tên clone theo từng app, bỏ hộp thoại gõ tên: mỗi lần thêm app, clone tự có tên là tên app + số thứ tự của riêng app đó (Muse 1, Muse 2, Block Blast 1), trùng tên thì tự nhảy số tiếp theo; đổi tên sau vẫn làm được bằng cách nhấn giữ vào dòng clone.",
+  "releaseNotes": "Bản 1.1.0 — tính năng mới: tự đặt tên clone theo từng app (tăng số giữa theo Semantic Versioning). Engine giữ nguyên bản 1.0.1."
+}
