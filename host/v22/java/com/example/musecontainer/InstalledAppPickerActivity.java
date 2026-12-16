@@ -81,10 +81,6 @@ public class InstalledAppPickerActivity extends Activity {
     private final List<Item> allItems = new ArrayList<>();
     private boolean importing = false;
 
-    @Override protected void attachBaseContext(android.content.Context base) {
-        super.attachBaseContext(Lang.wrap(base));
-    }
-
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         ScrollView scroll = new ScrollView(this);
