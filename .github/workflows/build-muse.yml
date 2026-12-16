@@ -43,20 +43,42 @@ jobs:
         with:
           gradle-version: "8.7"
 
-      - name: Build debug APK
-        run: gradle -p build :app:assembleDebug --no-daemon --stacktrace
-
-      - name: Verify APK and package metadata
+      - name: Prepare private release keystore
+        env:
+          MUSE_KEYSTORE_BASE64: ${{ secrets.MUSE_KEYSTORE_BASE64 }}
+          MUSE_KEYSTORE_PASSWORD: ${{ secrets.MUSE_KEYSTORE_PASSWORD }}
+          MUSE_KEY_ALIAS: ${{ secrets.MUSE_KEY_ALIAS }}
+          MUSE_KEY_PASSWORD: ${{ secrets.MUSE_KEY_PASSWORD }}
         run: |
-          APK="build/app/build/outputs/apk/debug/app-debug.apk"
+          set -euo pipefail
+          test -n "$MUSE_KEYSTORE_BASE64"
+          test -n "$MUSE_KEYSTORE_PASSWORD"
+          test -n "$MUSE_KEY_ALIAS"
+          test -n "$MUSE_KEY_PASSWORD"
+          KEYSTORE_PATH="$RUNNER_TEMP/muse-release-key.jks"
+          printf '%s' "$MUSE_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_PATH"
+          test -s "$KEYSTORE_PATH"
+          chmod 600 "$KEYSTORE_PATH"
+          echo "MUSE_KEYSTORE_PATH=$KEYSTORE_PATH" >> "$GITHUB_ENV"
+          echo "MUSE_KEYSTORE_PASSWORD=$MUSE_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+          echo "MUSE_KEY_ALIAS=$MUSE_KEY_ALIAS" >> "$GITHUB_ENV"
+          echo "MUSE_KEY_PASSWORD=$MUSE_KEY_PASSWORD" >> "$GITHUB_ENV"
+
+      - name: Build signed release APK
+        run: gradle -p build :app:assembleRelease --no-daemon --stacktrace
+
+      - name: Verify release signature and package metadata
+        run: |
+          set -euo pipefail
+          APK="build/app/build/outputs/apk/release/app-release.apk"
           test -s "$APK"
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs "$APK"
           "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK" | tee /tmp/muse-badging.txt
           grep -F "package: name='com.example.musecontainer' versionCode='34' versionName='1.2.0'" /tmp/muse-badging.txt
 
-      - name: Upload debug APK
+      - name: Upload signed release APK
         uses: actions/upload-artifact@v4
         with:
-          name: Muse-v1.2.0-debug
-          path: build/app/build/outputs/apk/debug/app-debug.apk
+          name: Muse-v1.2.0-release-signed
+          path: build/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
