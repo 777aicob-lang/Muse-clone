@@ -1,0 +1,52 @@
+plugins {
+    id("com.android.application")
+}
+
+android {
+    namespace "com.example.musecontainer"
+    compileSdk rootProject.ext.compileSdkVersion
+
+    defaultConfig {
+        applicationId "com.example.musecontainer"
+        minSdk rootProject.ext.minSdk
+        targetSdk 34
+        versionCode rootProject.ext.versionCode
+        versionName rootProject.ext.versionName
+
+        ndk {
+            abiFilters "arm64-v8a", "armeabi-v7a"
+        }
+    }
+
+    sourceSets {
+        main {
+            manifest.srcFile "../../host/v22/AndroidManifest-base.xml"
+            java.srcDirs = ["../../host/v22/java"]
+            res.srcDirs = ["../../host/v22/res"]
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+        }
+        release {
+            minifyEnabled false
+        }
+    }
+
+    packaging {
+        jniLibs {
+            useLegacyPackaging true
+        }
+    }
+}
+
+dependencies {
+    implementation project(":engine")
+}
