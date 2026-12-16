@@ -7,7 +7,7 @@
      down like this?"). In v13 there is no bottom Notes card,
      no header Notes button, and no scroll-to-notes behaviour
      anywhere.
-     Root layout: fixed header row (logo + language toggle, all
+     Root layout: fixed header row (logo, all
      tabs) on top, one scrollable content area in the middle
      (cloneScroll OR notesScroll OR utilsScroll, show/hide by
      MainActivity), and a fixed bottom tab bar (Clone / Ghi chú
@@ -22,11 +22,7 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:background="@color/screen_bg">
-    <!-- Header, shared by both tabs. NO app-name text on screen:
-         left = circular header logo (48dp), right = language
-         toggle only. The language toggle's label always shows the
-         OTHER language ("English" in Vietnamese UI, "Tiếng Việt"
-         in English UI); tapping it switches at once and persists. -->
+    <!-- Header bersama: hanya logo aplikasi, tanpa tombol pergantian bahasa. -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -42,24 +38,6 @@
             android:src="@drawable/header_logo"
             android:contentDescription="@string/app_title"
             android:scaleType="fitCenter" />
-        <View
-            android:layout_width="0dp"
-            android:layout_weight="1"
-            android:layout_height="0dp" />
-        <Button android:id="@+id/btnLanguageToggle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:minHeight="0dp"
-            android:minWidth="0dp"
-            android:paddingLeft="12dp"
-            android:paddingRight="12dp"
-            android:paddingTop="6dp"
-            android:paddingBottom="6dp"
-            android:textSize="14sp"
-            android:textAllCaps="false"
-            android:text="English"
-            android:background="@drawable/btn_secondary"
-            android:textColor="@color/text_dark" />
     </LinearLayout>
     <!-- ================= CLONE TAB =================
          Exactly the v12 main screen minus Notes: collapsed VPN
